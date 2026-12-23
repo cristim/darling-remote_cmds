@@ -412,8 +412,12 @@ setpeer(int argc, char *argv[])
 		return;
 	}
 	if (argc == 3) {
-		port = argv[2];
-		setpeer0(argv[1], argv[2]);
+		/* argv points into the command line, which the next command overwrites */
+		static char portbuf[NI_MAXSERV];
+
+		strlcpy(portbuf, argv[2], sizeof(portbuf));
+		port = portbuf;
+		setpeer0(argv[1], port);
 	} else
 		setpeer0(argv[1], NULL);
 }
